@@ -1,0 +1,217 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/gctronic/e-puck/protos/E-puck.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/Floor.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/BlanketFabric.proto"
+
+WorldInfo {
+  basicTimeStep 16
+  contactProperties [
+    ContactProperties {
+      material2 "dumbbell"
+      coulombFriction [
+        0
+      ]
+      bounce 1
+    }
+  ]
+}
+Viewpoint {
+  orientation -0.2111729558687698 0.11223824896708923 0.9709832944898941 2.1887536858057577
+  position 0.3797444592123596 -1.0856021299108465 0.6414473186107774
+}
+TexturedBackground {
+}
+SpotLight {
+  attenuation 0 0 1
+  beamWidth 0.6
+  color 0.333333 1 1
+  cutOffAngle 1
+  direction 0 1 -1
+  intensity 3
+  location 0 -0.4 0.5
+  radius 1
+}
+Floor {
+  size 1 1
+  tileSize 0.1 0.1
+}
+DEF wall1 Solid {
+  translation 0 0.5 0.05
+  children [
+    DEF wall_shape Shape {
+      appearance PBRAppearance {
+        baseColor 0.666667 1 0
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 1 0.01 0.1
+      }
+      castShadows FALSE
+      isPickable FALSE
+    }
+  ]
+  name "solid(2)"
+  boundingObject USE wall_shape
+}
+DEF wall2 Solid {
+  translation 0 -0.5 0.05
+  children [
+    USE wall_shape
+  ]
+  name "solid(3)"
+  boundingObject USE wall_shape
+}
+DEF wall3 Solid {
+  translation 0.5 5.09802e-07 0.05
+  rotation 0 0 1 -1.5707953071795862
+  children [
+    USE wall_shape
+  ]
+  name "solid(4)"
+  boundingObject USE wall_shape
+}
+DEF wall4 Solid {
+  translation -0.5 -5.09802e-07 0.04
+  rotation 0 0 1 -1.5707953071795862
+  children [
+    USE wall_shape
+  ]
+  name "solid(5)"
+  boundingObject USE wall_shape
+}
+DEF ball1 Solid {
+  translation 0.351528 -0.043011 0.04958907968091047
+  rotation 0.8570134582447198 -0.5121171369234213 0.0571311688728988 -2.386848140919613
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColorMap ImageTexture {
+          url [
+            "../../../Downloads/red_brick_wall.jpg"
+            "../../../Desktop/dnd/Bez tytułu.png"
+          ]
+          filtering 0
+        }
+        roughness 1
+        metalness 0
+      }
+      geometry Sphere {
+        radius 0.05
+      }
+    }
+  ]
+  boundingObject Sphere {
+    radius 0.05
+  }
+  physics Physics {
+  }
+}
+DEF ball2 Solid {
+  translation -0.293821 0.180514 0.02991124121107665
+  rotation -0.39833996015660955 -0.296286387425107 0.868066617702242 2.3584207895584184
+  children [
+    Shape {
+      appearance BlanketFabric {
+      }
+      geometry Sphere {
+        radius 0.05
+        subdivision 5
+      }
+    }
+  ]
+  name "solid(1)"
+  boundingObject DEF BALL_GEOMETRY Shape {
+    appearance PBRAppearance {
+      transparency 0.2
+      roughness 0.8
+      emissiveColor 1 0 1
+    }
+    geometry Sphere {
+      radius 0.03
+      subdivision 2
+    }
+  }
+  physics Physics {
+  }
+}
+DEF ciezarek Solid {
+  translation -0.151084 -0.349147 0.139608
+  rotation 0.7071067811859252 1.326789589425184e-06 0.7071067811859252 3.14159
+  children [
+    DEF g0 Group {
+      children [
+        Pose {
+          translation 0 0 -0.08
+          rotation 0 0 1 -1.5707953071795862
+          children [
+            Shape {
+              appearance PBRAppearance {
+              }
+              geometry Cylinder {
+                height 0.02
+                radius 0.05
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 0 0.06
+          rotation 0 0 -1 1.57079
+          children [
+            Shape {
+              appearance PBRAppearance {
+              }
+              geometry Cylinder {
+                height 0.02
+                radius 0.05
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 0 0.08
+          rotation 0 0 1 -1.5707953071795862
+          children [
+            Shape {
+              appearance PBRAppearance {
+              }
+              geometry Cylinder {
+                height 0.02
+                radius 0.03
+              }
+            }
+          ]
+        }
+        Shape {
+          appearance PBRAppearance {
+            baseColor 1 0.666667 1
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.2
+            radius 0.01
+          }
+        }
+      ]
+    }
+  ]
+  name "solid(6)"
+  contactMaterial "dumbbell"
+  boundingObject USE g0
+  physics Physics {
+    density -1
+    mass 2
+    centerOfMass [
+      0 0 0.1
+    ]
+  }
+}
+E-puck {
+  translation 0.23147808475082252 -0.37901763314733616 -3.1981511407926794e-05
+  rotation -0.00011380865453461027 1.926373258587596e-05 -0.9999999933382493 -2.8062642812102863
+  controller "epuck_avoid_collision"
+}

@@ -1,0 +1,154 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/factory/containers/protos/CardboardBox.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/factory/containers/protos/WoodenBox.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/gctronic/e-puck/protos/E-puck.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/factory/containers/protos/PlasticCrate.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/Floor.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/BlanketFabric.proto"
+
+WorldInfo {
+  basicTimeStep 16
+}
+Viewpoint {
+  orientation -0.6061991011388966 0.5651838219924293 0.5595443656551492 2.179906701925157
+  position -0.008105548792495608 0.09177019302113135 1.4289053944538994
+}
+TexturedBackground {
+}
+SpotLight {
+  attenuation 0 0 1
+  beamWidth 0.6
+  color 0.333333 1 1
+  cutOffAngle 1
+  direction 0 1 -1
+  intensity 3
+  location 0 -0.4 0.5
+  radius 1
+}
+Floor {
+  size 1 1
+  tileSize 0.1 0.1
+}
+DEF wall1 Solid {
+  translation 0 0.5 0.05
+  children [
+    DEF wall_shape Shape {
+      appearance PBRAppearance {
+        baseColor 0.666667 1 0
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 1 0.01 0.1
+      }
+      castShadows FALSE
+      isPickable FALSE
+    }
+  ]
+  name "solid(2)"
+  boundingObject USE wall_shape
+}
+DEF wall2 Solid {
+  translation 0 -0.5 0.05
+  children [
+    USE wall_shape
+  ]
+  name "solid(3)"
+  boundingObject USE wall_shape
+}
+DEF wall3 Solid {
+  translation 0.5 5.09802e-07 0.05
+  rotation 0 0 1 -1.5707953071795862
+  children [
+    USE wall_shape
+  ]
+  name "solid(4)"
+  boundingObject USE wall_shape
+}
+DEF wall4 Solid {
+  translation -0.5 -5.09802e-07 0.04
+  rotation 0 0 1 -1.5707953071795862
+  children [
+    USE wall_shape
+  ]
+  name "solid(5)"
+  boundingObject USE wall_shape
+}
+DEF ball1 Solid {
+  translation 0.351528 -0.043011 0.0495891
+  rotation -0.8570134582447196 0.5121171369234213 -0.057131168872898805 2.386848140919613
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColorMap ImageTexture {
+          url [
+            "../../../Downloads/red_brick_wall.jpg"
+            "../../../Desktop/dnd/Bez tytułu.png"
+          ]
+          filtering 0
+        }
+        roughness 1
+        metalness 0
+      }
+      geometry Sphere {
+        radius 0.05
+      }
+    }
+  ]
+  boundingObject Sphere {
+    radius 0.05
+  }
+  physics Physics {
+  }
+}
+DEF ball2 Solid {
+  translation -0.293821 0.180514 0.0299112
+  rotation 0.3983399601566095 0.2962863874251068 -0.8680666177022421 -2.3584207895584184
+  children [
+    Shape {
+      appearance BlanketFabric {
+      }
+      geometry Sphere {
+        radius 0.05
+        subdivision 5
+      }
+    }
+  ]
+  name "solid(1)"
+  boundingObject DEF BALL_GEOMETRY Shape {
+    appearance PBRAppearance {
+      transparency 0.2
+      roughness 0.8
+      emissiveColor 1 0 1
+    }
+    geometry Sphere {
+      radius 0.03
+      subdivision 2
+    }
+  }
+  physics Physics {
+  }
+}
+PlasticCrate {
+  translation 0.250371 0.260273 -8.88178e-16
+  rotation 0 0 1 1.0472
+  size 0.3 0.4 0.2
+}
+WoodenBox {
+  translation -0.430011 0.410759 0.0498038
+  rotation -0.02220527429276138 -0.999506804172521 -0.02220527429276138 1.5712896442634323
+  size 0.1 0.1 0.1
+  mass 1
+}
+E-puck {
+  translation 0.039617 0.00535877 -3.19412e-05
+  rotation -0.002006849722698415 -0.0004989029310628135 -0.9999978618227419 -1.0109153071795864
+  controller "epuck_avoid_collision"
+}
+CardboardBox {
+  translation 0.206223 -0.293633 0.1
+  rotation 0 0 1 -1.047195307179586
+  size 0.2 0.4 0.2
+}

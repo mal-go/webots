@@ -1,0 +1,117 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/Floor.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/factory/containers/protos/PlasticCrate.proto"
+EXTERNPROTO "../protos/FourWheelsRobot.proto"
+
+WorldInfo {
+  basicTimeStep 8
+  contactProperties [
+    ContactProperties {
+      material2 "dumbbell"
+      coulombFriction [
+        0
+      ]
+      bounce 1
+    }
+  ]
+}
+Viewpoint {
+  orientation -0.25093293102814723 0.06234638714759768 0.9659946128914306 2.67049609488587
+  position 1.482055897967993 -0.7290332619135902 0.9860961010584113
+}
+TexturedBackground {
+}
+SpotLight {
+  attenuation 0 0 1
+  beamWidth 0.6
+  color 0.333333 1 1
+  cutOffAngle 1
+  direction 0 1 -1
+  intensity 3
+  location 0 -0.4 0.5
+  radius 1
+}
+Floor {
+  size 1 1
+  tileSize 0.1 0.1
+}
+FourWheelsRobot {
+  hidden position_0_0 8.775822117290286
+  hidden position_0_1 8.77582211729776
+  hidden position_0_2 8.775822037907584
+  hidden position_0_3 8.775822037915404
+  hidden linearVelocity_0 -6.281809264778925e-11 0.01999999984246188 1.2087727941565695e-10
+  hidden angularVelocity_0 7.886318635866522e-09 -3.358186812000173e-12 -4.125931776148488e-14
+  hidden rotation_4 0 0 -1 3.790548497068887
+  hidden linearVelocity_4 -6.757141234246201e-11 0.020000028285771788 -1.1644665306096843e-10
+  hidden angularVelocity_4 -0.9999999932505125 -3.1408308295733923e-09 -1.5240480342518577e-13
+  hidden rotation_5 0 0 -1 3.7905484970614123
+  hidden linearVelocity_5 -6.756966330835769e-11 0.020000028295110828 -1.162457641773026e-10
+  hidden angularVelocity_5 -0.9999999932508855 -3.1408296919889647e-09 -1.5105648998170542e-13
+  hidden rotation_6 0 0 -1 3.7905485764515885
+  hidden linearVelocity_6 -5.8066515770990444e-11 0.01999997138924501 3.5758521317856027e-10
+  hidden angularVelocity_6 -0.9999999909764705 -3.1410066699309845e-09 -1.1677505598186535e-13
+  hidden rotation_7 0 0 -1 3.790548576443769
+  hidden linearVelocity_7 -5.806545179717677e-11 0.01999997139893907 3.5778704479175483e-10
+  hidden angularVelocity_7 -0.9999999909768583 -3.140996486004403e-09 -1.217523765103494e-13
+  translation 0.00479819933601673 -0.1920551416617777 0.019944019318281794
+  rotation 1.44355012636825e-09 -1 1.693927804249878e-09 1.5707963267947893
+}
+PlasticCrate {
+  translation -0.0478966 0.317934 2.22045e-16
+  rotation 0 0 1 2.0944
+  size 0.2 0.3 0.2
+}
+PlasticCrate {
+  translation 0.32654 0.22413 2.22045e-16
+  rotation 0 0 -1 -0.7854053071795866
+  name "plastic crate(1)"
+  size 0.2 0.3 0.2
+}
+DEF wall1 Solid {
+  translation 0 0.5 0.05
+  children [
+    DEF wall_shape Shape {
+      appearance PBRAppearance {
+        baseColor 0.666667 1 0
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 1 0.01 0.1
+      }
+      castShadows FALSE
+      isPickable FALSE
+    }
+  ]
+  name "solid(2)"
+  boundingObject USE wall_shape
+}
+DEF wall2 Solid {
+  translation 0 -0.5 0.05
+  children [
+    USE wall_shape
+  ]
+  name "solid(3)"
+  boundingObject USE wall_shape
+}
+DEF wall3 Solid {
+  translation 0.5 5.09802e-07 0.05
+  rotation 0 0 1 -1.5707953071795862
+  children [
+    USE wall_shape
+  ]
+  name "solid(4)"
+  boundingObject USE wall_shape
+}
+DEF wall4 Solid {
+  translation -0.5 -5.09802e-07 0.04
+  rotation 0 0 1 -1.5707953071795862
+  children [
+    USE wall_shape
+  ]
+  name "solid(5)"
+  boundingObject USE wall_shape
+}

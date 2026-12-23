@@ -1,0 +1,359 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/gctronic/e-puck/protos/E-puck.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/BrushedAluminium.proto"
+
+WorldInfo {
+}
+Viewpoint {
+  orientation -0.5773502691896258 0.5773502691896258 0.5773502691896258 2.0944
+  position 0.6803969918355244 -0.5861001958800879 1.0658565084449694
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+  castShadows FALSE
+}
+RectangleArena {
+  translation 0.43 -0.45 0
+  rotation 0 0 1 1.5707996938995747
+  floorTileSize 1 1
+  floorAppearance PBRAppearance {
+    baseColorMap ImageTexture {
+      url [
+        "../../../Desktop/pngtree-black-transparent-diagonal-gradient-element-png-image_2274827.jpg"
+      ]
+    }
+    roughness 1
+    metalness 0
+  }
+}
+DEF labirynt_sciany Solid {
+  translation 0.06 -0.35 0.05
+  children [
+    DEF labirynt Group {
+      children [
+        Pose {
+          translation 0 0.27 0
+          children [
+            DEF wall Shape {
+              appearance BrushedAluminium {
+              }
+              geometry Box {
+                size 0.01 0.22 0.1
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.11 0.15 0
+          rotation 0 0 1 1.5708
+          children [
+            DEF wall Shape {
+              appearance BrushedAluminium {
+              }
+              geometry Box {
+                size 0.01 0.22 0.1
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 6.74634e-14 0.02 0
+          rotation 0 0 1 1.5708
+          children [
+            DEF wall Shape {
+              appearance BrushedAluminium {
+              }
+              geometry Box {
+                size 0.01 0.22 0.1
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.24 0.26 0
+          rotation 0 0 1 1.5708
+          children [
+            DEF wall Shape {
+              appearance BrushedAluminium {
+              }
+              geometry Box {
+                size 0.01 0.22 0.1
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.12 -0.1 0
+          rotation 0 0 1 1.5708
+          children [
+            DEF wall Shape {
+              appearance BrushedAluminium {
+              }
+              geometry Box {
+                size 0.01 0.22 0.1
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.24 -0.089998 0
+          rotation 0 0 -1 -5.307179586466759e-06
+          children [
+            DEF wall Shape {
+              appearance BrushedAluminium {
+              }
+              geometry Box {
+                size 0.01 0.22 0.1
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.240001 -0.22 0
+          rotation 0 0 1 1.5708
+          children [
+            DEF wall Shape {
+              appearance BrushedAluminium {
+              }
+              geometry Box {
+                size 0.01 0.22 0.1
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 8.81568e-07 -0.22 0
+          rotation 0 0 -1 -5.307179586466759e-06
+          children [
+            DEF wall Shape {
+              appearance BrushedAluminium {
+              }
+              geometry Box {
+                size 0.01 0.22 0.1
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.360001 0.03 0
+          rotation 0 0 1 1.5708
+          children [
+            DEF wall Shape {
+              appearance BrushedAluminium {
+              }
+              geometry Box {
+                size 0.01 0.22 0.1
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.360001 0.15 0
+          rotation 0 0 -1 -5.307179586466759e-06
+          children [
+            DEF wall Shape {
+              appearance BrushedAluminium {
+              }
+              geometry Box {
+                size 0.01 0.22 0.1
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.490001 0.27 0
+          rotation 0 0 -1 -5.307179586466759e-06
+          children [
+            DEF wall Shape {
+              appearance BrushedAluminium {
+              }
+              geometry Box {
+                size 0.01 0.22 0.1
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.620001 0.27 0
+          rotation 0 0 1 1.5708
+          children [
+            DEF wall Shape {
+              appearance BrushedAluminium {
+              }
+              geometry Box {
+                size 0.01 0.22 0.1
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.370001 -0.22 0
+          rotation 0 0 -1 -5.307179586466759e-06
+          children [
+            DEF wall Shape {
+              appearance BrushedAluminium {
+              }
+              geometry Box {
+                size 0.01 0.22 0.1
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.500001 -0.11 0
+          rotation 0 0 1 1.5708
+          children [
+            DEF wall Shape {
+              appearance BrushedAluminium {
+              }
+              geometry Box {
+                size 0.01 0.22 0.1
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.620001 0.03 0
+          rotation 0 0 -1 -5.307179586466759e-06
+          children [
+            DEF wall Shape {
+              appearance BrushedAluminium {
+              }
+              geometry Box {
+                size 0.01 0.22 0.1
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.750001 0.03 0
+          rotation 0 0 -1 -5.307179586466759e-06
+          children [
+            DEF wall Shape {
+              appearance BrushedAluminium {
+              }
+              geometry Box {
+                size 0.01 0.22 0.1
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.740001 -0.22 0
+          rotation 0 0 1 1.5708
+          children [
+            DEF wall Shape {
+              appearance BrushedAluminium {
+              }
+              geometry Box {
+                size 0.01 0.22 0.1
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.740001 -0.48 0
+          rotation 0 0 -1 -5.307179586466759e-06
+          children [
+            DEF wall Shape {
+              appearance BrushedAluminium {
+              }
+              geometry Box {
+                size 0.01 0.22 0.1
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -0.009999 -0.48 0
+          rotation 0 0 1 1.5708
+          children [
+            DEF wall Shape {
+              appearance BrushedAluminium {
+              }
+              geometry Box {
+                size 0.01 0.22 0.1
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.240001 -0.49 0
+          rotation 0 0 1 5.307156870259904e-06
+          children [
+            DEF wall Shape {
+              appearance BrushedAluminium {
+              }
+              geometry Box {
+                size 0.01 0.22 0.1
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.370001 -0.49 0
+          rotation 0 0 1 -1.5707953071795862
+          children [
+            DEF wall Shape {
+              appearance BrushedAluminium {
+              }
+              geometry Box {
+                size 0.01 0.22 0.1
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.500001 -0.36 0
+          rotation 0 0 -1 -5.307179586466759e-06
+          children [
+            DEF wall Shape {
+              appearance BrushedAluminium {
+              }
+              geometry Box {
+                size 0.01 0.22 0.1
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.620001 -0.48 0
+          rotation 0 0 -1 -5.307179586466759e-06
+          children [
+            DEF wall Shape {
+              appearance BrushedAluminium {
+              }
+              geometry Box {
+                size 0.01 0.22 0.1
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+  boundingObject USE labirynt
+}
+DEF cel Pose {
+  translation 0 -0.01 0.101
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0 1 0
+        metalness 0
+      }
+      geometry Plane {
+        size 0.1 0.1
+      }
+    }
+  ]
+}
+E-puck {
+  translation 0.620731 -0.636592 -6.92491e-05
+  controller "my_controller1"
+}

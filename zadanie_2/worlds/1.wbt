@@ -1,0 +1,313 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/GlossyPaint.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/ThreadMetalPlate.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/Rubber.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/PerforatedMetal.proto"
+
+WorldInfo {
+  contactProperties [
+    ContactProperties {
+      material2 "kolo"
+      coulombFriction [
+        10
+      ]
+      bounce 0
+    }
+  ]
+}
+Viewpoint {
+  orientation -0.5851152898730981 0.13668367431459275 0.7993482787449927 2.7723870314166894
+  position 0.2728757267520467 -0.1101250115757407 0.8249483595742259
+}
+TexturedBackground {
+}
+SpotLight {
+  attenuation 0 0 1
+  beamWidth 0
+  cutOffAngle 0.2
+  intensity 4
+  location 0 0 1
+  radius 10
+}
+DEF arena Solid {
+  children [
+    DEF arena1 Shape {
+      appearance PBRAppearance {
+        baseColor 0 0.333333 0
+        roughness 1
+        metalness 0
+      }
+      geometry Cylinder {
+        height 0.03
+        radius 0.2
+      }
+    }
+  ]
+  boundingObject USE arena1
+}
+DEF obiekt2 Solid {
+  translation -0.0773278 0.126381 0.034947402199155514
+  children [
+    DEF objekt1 Shape {
+      appearance GlossyPaint {
+        baseColor 0 0 0
+      }
+      geometry Sphere {
+        radius 0.02
+        subdivision 2
+      }
+    }
+  ]
+  name "solid(1)"
+  boundingObject USE objekt1
+  physics Physics {
+  }
+}
+DEF obiekt1 Solid {
+  translation 0.0167725 -0.14303 0.034947402199155514
+  rotation 0 0 1 2.87979
+  children [
+    DEF objekt1 Shape {
+      appearance GlossyPaint {
+        baseColor 0 0 1
+      }
+      geometry Sphere {
+        radius 0.02
+        subdivision 2
+      }
+    }
+  ]
+  name "solid(2)"
+  boundingObject USE objekt1
+  physics Physics {
+  }
+}
+DEF obiekt3 Solid {
+  translation 0.125882 0.00246527 0.034947402199155514
+  children [
+    DEF objekt1 Shape {
+      appearance GlossyPaint {
+        baseColor 1 0 0
+      }
+      geometry Sphere {
+        radius 0.02
+        subdivision 2
+      }
+    }
+  ]
+  name "solid(3)"
+  boundingObject USE objekt1
+  physics Physics {
+  }
+}
+Robot {
+  translation 0 0 0.0345756
+  rotation -0.003712721371461599 0.004180511544261062 0.9999843693894653 0.287399
+  children [
+    DEF w1 HingeJoint {
+      jointParameters HingeJointParameters {
+        position 649.0960626953781
+        axis 0 1 0
+        anchor 0.02 0.02 -0.01
+      }
+      device [
+        RotationalMotor {
+          name "wheel1"
+        }
+      ]
+      endPoint Solid {
+        translation 0.02 0.02 -0.01
+        rotation 0.4412652538906195 -0.6265774998053538 -0.6424061117755023 3.9696938234319132
+        children [
+          DEF wheel1 Shape {
+            appearance Rubber {
+            }
+            geometry Cylinder {
+              height 0.01
+              radius 0.01
+            }
+          }
+        ]
+        name "solid(1)"
+        contactMaterial "kolo"
+        boundingObject USE wheel1
+        physics Physics {
+        }
+      }
+    }
+    DEF w2 HingeJoint {
+      jointParameters HingeJointParameters {
+        position 649.0960828191687
+        axis 0 1 0
+        anchor -0.02 0.02 -0.01
+      }
+      device [
+        RotationalMotor {
+          name "wheel2"
+        }
+      ]
+      endPoint Solid {
+        translation -0.02 0.02 -0.01
+        rotation -0.44530506843262274 -0.6331121060623506 0.6331448943058073 3.9597464734731003
+        children [
+          USE wheel1
+        ]
+        name "solid(2)"
+        contactMaterial "kolo"
+        boundingObject USE wheel1
+        physics Physics {
+        }
+      }
+    }
+    DEF w3 HingeJoint {
+      jointParameters HingeJointParameters {
+        position -649.0960618052213
+        axis 0 1 0
+        anchor 0.02 -0.02 -0.01
+      }
+      device [
+        RotationalMotor {
+          name "wheel3"
+        }
+      ]
+      endPoint Solid {
+        translation 0.02 -0.02 -0.01
+        rotation -0.4383037840747494 0.637940655261853 -0.6331836331032515 3.9767190044661804
+        children [
+          USE wheel1
+        ]
+        name "solid(3)"
+        contactMaterial "kolo"
+        boundingObject USE wheel1
+        physics Physics {
+        }
+      }
+    }
+    DEF w4 HingeJoint {
+      jointParameters HingeJointParameters {
+        position -649.0960559600129
+        axis 0 1 0
+        anchor -0.02 -0.02 -0.01
+      }
+      device [
+        RotationalMotor {
+          name "wheel4"
+        }
+      ]
+      endPoint Solid {
+        translation -0.02 -0.02 -0.01
+        rotation -0.4343647242530912 0.6340972217007226 -0.6397249407018307 3.986565717822403
+        children [
+          USE wheel1
+        ]
+        name "solid(4)"
+        contactMaterial "kolo"
+        boundingObject USE wheel1
+        physics Physics {
+        }
+      }
+    }
+    DEF body Solid {
+      children [
+        DEF body Group {
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 1 0.666667 0
+                roughness 1
+                emissiveColor 1 0.666667 0
+              }
+              geometry Box {
+                size 0.059 0.049 0.029
+              }
+            }
+            Shape {
+              appearance PerforatedMetal {
+              }
+              geometry Box {
+                size 0.06 0.05 0.03
+              }
+            }
+            Pose {
+              translation 0.0377525 -0.0270711 0.01
+              rotation 0 0 1 -0.261795307179586
+              children [
+                Shape {
+                  appearance ThreadMetalPlate {
+                  }
+                  geometry Box {
+                    size 0.05 0.01 0.01
+                  }
+                }
+              ]
+            }
+            Pose {
+              translation 0.0377525 0.0270711 0.01
+              rotation 0 0 1 0.261799
+              children [
+                Shape {
+                  appearance ThreadMetalPlate {
+                  }
+                  geometry Box {
+                    size 0.05 0.01 0.01
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+      boundingObject USE body
+      physics Physics {
+      }
+    }
+    DEF ds1 DistanceSensor {
+      translation 0.03 0 0.01
+      children [
+        DEF sensor1 Shape {
+          appearance PBRAppearance {
+            baseColor 1 1 0
+            roughness 1
+            metalness 0
+            emissiveColor 1 1 0
+          }
+          geometry Sphere {
+            radius 0.005
+          }
+        }
+      ]
+      name "ds_1"
+      lookupTable [
+        0 0 0
+        1 1 0
+      ]
+    }
+    DEF ds2 DistanceSensor {
+      translation 0.06 0.033 0.005
+      rotation 0 1 0 1.5708
+      children [
+        USE sensor1
+      ]
+      name "ds_2"
+    }
+    DEF ds3 DistanceSensor {
+      translation 0.06 -0.035 0.005
+      rotation 0 1 0 1.5708
+      children [
+        USE sensor1
+      ]
+      name "ds_3"
+    }
+  ]
+  boundingObject USE body
+  physics Physics {
+    density -1
+    mass 2
+    centerOfMass [
+      0 0 0
+    ]
+  }
+  controller "my_controller"
+}

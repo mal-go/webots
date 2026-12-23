@@ -1,0 +1,61 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/factory/containers/protos/CardboardBox.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/factory/containers/protos/WoodenBox.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/gctronic/e-puck/protos/E-puck.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/factory/containers/protos/PlasticCrate.proto"
+
+WorldInfo {
+  basicTimeStep 16
+}
+Viewpoint {
+  orientation -0.5542011606028611 -0.5310170440921569 0.6410007585565483 4.243176327963365
+  position 0.033264927703874056 0.2245732847612879 0.6838097874996586
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  floorSize 0.75 1
+  floorTileSize 0.1 0.5
+  wallHeight 0.05
+}
+PlasticCrate {
+  translation 0.120606 0.281157 -8.88178e-16
+  rotation 0 0 1 1.0472
+  size 0.3 0.4 0.2
+}
+WoodenBox {
+  hidden linearVelocity_0 1.7430147170269762e-16 -3.3239660315255956e-18 -5.684341886080802e-17
+  hidden angularVelocity_0 2.664535259100131e-16 3.863576125695601e-15 -6.756196452150483e-17
+  translation 0.17288044552999907 -0.2288035839646979 0.04980380000000001
+  rotation -0.02220641004123552 -0.9995067537071278 -0.02220641004123557 1.5712896947537223
+  size 0.1 0.1 0.1
+  mass 1
+}
+E-puck {
+  hidden position_0_0 130.89149559528272
+  hidden position_0_1 284.68155788571903
+  hidden linearVelocity_0 0.011025839953687274 -0.0055036427768970836 1.0033312307277536e-07
+  hidden angularVelocity_0 -0.007053054857833066 -0.014129537095843523 5.389784880986195e-09
+  hidden translation_1 0 0.02600000000000003 0.02
+  hidden rotation_1 0 1 0 5.22778945169099
+  hidden linearVelocity_1 0.010955142526835238 -0.005468479117871147 3.4204754581264746e-10
+  hidden angularVelocity_1 0.2734189018466646 0.5477596703841278 1.3039823738176598e-08
+  hidden translation_2 0 -0.02599999999999989 0.02
+  hidden rotation_2 0 -1 0 4.344966244541947
+  hidden linearVelocity_2 0.010955243572040614 -0.005468276677286483 8.53367167957277e-09
+  hidden angularVelocity_2 0.2734189050074115 0.5477596688061873 -6.5612313309846415e-09
+  translation -0.12023605729198623 0.13833388947512104 -3.196463260641408e-05
+  rotation -0.0006621987042303785 -0.0028094417553625557 -0.9999958342562728 0.46297631080824997
+  controller "epuck_go_forward"
+}
+CardboardBox {
+  translation -0.141404 -0.145911 0.1
+  rotation 0 0 1 -1.047195307179586
+  size 0.2 0.4 0.2
+}

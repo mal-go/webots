@@ -1,0 +1,121 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/factory/containers/protos/CardboardBox.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/factory/containers/protos/WoodenBox.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/gctronic/e-puck/protos/E-puck.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/factory/containers/protos/PlasticCrate.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/Floor.proto"
+
+WorldInfo {
+  basicTimeStep 16
+}
+Viewpoint {
+  orientation -0.06635022589411324 0.9848218543059518 0.1603856689520205 0.7954134937439272
+  position -1.0693647815452432 -0.1748055882825076 1.063322421102696
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+Floor {
+  size 1 1
+  tileSize 0.1 0.1
+}
+DEF wall1 Solid {
+  translation 0 0.5 0.05
+  children [
+    DEF wall_shape Shape {
+      appearance PBRAppearance {
+        baseColor 0.870588 0.298039 0.305882
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 1 0.01 0.1
+      }
+      castShadows FALSE
+      isPickable FALSE
+    }
+  ]
+  name "solid(2)"
+  boundingObject USE wall_shape
+}
+DEF wall2 Solid {
+  translation 0 -0.5 0.05
+  children [
+    USE wall_shape
+  ]
+  name "solid(3)"
+  boundingObject USE wall_shape
+}
+DEF wall3 Solid {
+  translation 0.5 5.09802e-07 0.05
+  rotation 0 0 1 -1.5707953071795862
+  children [
+    USE wall_shape
+  ]
+  name "solid(4)"
+  boundingObject USE wall_shape
+}
+DEF wall4 Solid {
+  translation -0.5 -5.09802e-07 0.04
+  rotation 0 0 1 -1.5707953071795862
+  children [
+    USE wall_shape
+  ]
+  name "solid(5)"
+  boundingObject USE wall_shape
+}
+DEF ball1 Solid {
+  translation -0.1813 0.00854599 0.0967126
+  rotation 0.6435282404673769 0.7559414925627633 0.12009939026882589 0.9323617640071429
+  children [
+    DEF BALL_GEOMETRY Shape {
+      appearance PBRAppearance {
+        transparency 0.2
+        roughness 0.8
+        emissiveColor 1 0 1
+      }
+      geometry Sphere {
+        radius 0.03
+        subdivision 2
+      }
+    }
+  ]
+  boundingObject USE BALL_GEOMETRY
+  physics Physics {
+  }
+}
+DEF ball2 Solid {
+  translation -0.265801 -0.258754 0.18
+  children [
+    USE BALL_GEOMETRY
+  ]
+  name "solid(1)"
+  boundingObject USE BALL_GEOMETRY
+  physics Physics {
+  }
+}
+PlasticCrate {
+  translation 0.250371 0.260273 -8.88178e-16
+  rotation 0 0 1 1.0472
+  size 0.3 0.4 0.2
+}
+WoodenBox {
+  translation -0.430011 0.410759 0.0498038
+  rotation -0.022205274292761368 -0.999506804172521 -0.022205274292761402 1.5712896442634323
+  size 0.1 0.1 0.1
+  mass 1
+}
+E-puck {
+  translation -0.280488 0.0569016 -3.19653e-05
+  rotation -0.0006477985192510758 -0.0027226501889652662 -0.9999960837588452 0.46717794339889884
+  controller "epuck_go_forward"
+}
+CardboardBox {
+  translation 0.206223 -0.293633 0.1
+  rotation 0 0 1 -1.047195307179586
+  size 0.2 0.4 0.2
+}

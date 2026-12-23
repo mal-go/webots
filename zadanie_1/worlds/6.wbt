@@ -1,0 +1,245 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/Floor.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/Rubber.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/Cardboard.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/factory/containers/protos/PlasticCrate.proto"
+
+WorldInfo {
+  basicTimeStep 16
+  contactProperties [
+    ContactProperties {
+      material2 "dumbbell"
+      coulombFriction [
+        0
+      ]
+      bounce 1
+    }
+  ]
+}
+Viewpoint {
+  orientation -0.48445412106680447 0.4778389493995574 0.7327851956870561 1.889896657362555
+  position 0.046302827025487506 -0.5633701541091789 1.5546702851040344
+}
+TexturedBackground {
+}
+SpotLight {
+  attenuation 0 0 1
+  beamWidth 0.6
+  color 0.333333 1 1
+  cutOffAngle 1
+  direction 0 1 -1
+  intensity 3
+  location 0 -0.4 0.5
+  radius 1
+}
+Floor {
+  size 1 1
+  tileSize 0.1 0.1
+}
+PlasticCrate {
+  translation -0.0478966 0.317934 2.22045e-16
+  rotation 0 0 1 2.0944
+  size 0.2 0.3 0.2
+}
+PlasticCrate {
+  translation 0.32654 0.22413 2.22045e-16
+  rotation 0 0 -1 -0.7854053071795866
+  name "plastic crate(1)"
+  size 0.2 0.3 0.2
+}
+DEF wall1 Solid {
+  translation 0 0.5 0.05
+  children [
+    DEF wall_shape Shape {
+      appearance PBRAppearance {
+        baseColor 0.666667 1 0
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 1 0.01 0.1
+      }
+      castShadows FALSE
+      isPickable FALSE
+    }
+  ]
+  name "solid(2)"
+  boundingObject USE wall_shape
+}
+DEF wall2 Solid {
+  translation 0 -0.5 0.05
+  children [
+    USE wall_shape
+  ]
+  name "solid(3)"
+  boundingObject USE wall_shape
+}
+DEF wall3 Solid {
+  translation 0.5 5.09802e-07 0.05
+  rotation 0 0 1 -1.5707953071795862
+  children [
+    USE wall_shape
+  ]
+  name "solid(4)"
+  boundingObject USE wall_shape
+}
+DEF wall4 Solid {
+  translation -0.5 -5.09802e-07 0.04
+  rotation 0 0 1 -1.5707953071795862
+  children [
+    USE wall_shape
+  ]
+  name "solid(5)"
+  boundingObject USE wall_shape
+}
+Robot {
+  translation 2.1528065629221623e-07 -0.18273500301311754 0.019988100644256386
+  rotation -6.554465886070577e-11 -1 -6.554508083038313e-11 1.5707963267948968
+  children [
+    DEF ds_right DistanceSensor {
+      translation 0 0.05 -0.01
+      rotation -0.35740681862788 0.3574058186283875 0.8628565621288802 1.71777
+      children [
+        DEF sesnsor1 Shape {
+          appearance PBRAppearance {
+            baseColor 1 1 0
+            metalness 0
+            emissiveColor 1 1 0
+          }
+          geometry Sphere {
+            radius 0.005
+          }
+        }
+      ]
+      name "ds_right"
+    }
+    DEF ds_left DistanceSensor {
+      translation 0 0.05 0.01
+      rotation -0.35740681862788 0.3574058186283875 -0.8628565621288802 -1.7177753071795863
+      children [
+        USE sesnsor1
+      ]
+      name "ds_left"
+    }
+    DEF body Solid {
+      children [
+        DEF body Shape {
+          appearance Cardboard {
+          }
+          geometry Box {
+            size 0.01 0.1 0.045
+          }
+        }
+      ]
+      name "solid(1)"
+      boundingObject USE body
+      physics Physics {
+      }
+    }
+    DEF w1 HingeJoint {
+      jointParameters HingeJointParameters {
+        position 7.919826804406515
+        axis 0 0 1
+        anchor 0 -0.03 0.03
+      }
+      device [
+        DEF wheel1 RotationalMotor {
+          name "wheel1"
+        }
+      ]
+      endPoint Solid {
+        translation 0 -0.03 0.03
+        rotation 0 0 -0.9999999999999999 4.646543809952658
+        children [
+          DEF wheel1 Shape {
+            appearance Rubber {
+            }
+            geometry Cylinder {
+              height 0.015
+              radius 0.02
+            }
+          }
+        ]
+        name "solid1"
+        boundingObject USE wheel1
+        physics Physics {
+        }
+      }
+    }
+    DEF w2 HingeJoint {
+      jointParameters HingeJointParameters {
+        position 7.919826804406514
+        axis 0 0 1
+        anchor 0 -0.03 -0.03
+      }
+      device [
+        DEF wheel2 RotationalMotor {
+          name "wheel2"
+        }
+      ]
+      endPoint Solid {
+        translation 0 -0.03 -0.03
+        rotation 0 0 -1 4.646543809952658
+        children [
+          USE wheel1
+        ]
+        name "solid2"
+        boundingObject USE wheel1
+        physics Physics {
+        }
+      }
+    }
+    DEF w3 HingeJoint {
+      jointParameters HingeJointParameters {
+        position 7.919826744286734
+        axis 0 0 1
+        anchor 0 0.03 0.03
+      }
+      device [
+        DEF wheel3 RotationalMotor {
+          name "wheel3"
+        }
+      ]
+      endPoint Solid {
+        translation 0 0.03 0.03
+        rotation 0 0 -1 4.646543870072438
+        children [
+          USE wheel1
+        ]
+        name "solid3"
+        boundingObject USE wheel1
+        physics Physics {
+        }
+      }
+    }
+    DEF w4 HingeJoint {
+      jointParameters HingeJointParameters {
+        position 7.919826744286736
+        axis 0 0 1
+        anchor 0 0.03 -0.03
+      }
+      device [
+        DEF wheel4 RotationalMotor {
+          name "wheel4"
+        }
+      ]
+      endPoint Solid {
+        translation 0 0.03 -0.03
+        rotation 0 0 -1 4.6465438700724375
+        children [
+          USE wheel1
+        ]
+        name "solid4"
+        boundingObject USE wheel1
+        physics Physics {
+        }
+      }
+    }
+  ]
+  boundingObject USE body
+  physics Physics {
+  }
+  controller "my_controller"
+}
